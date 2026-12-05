@@ -1,6 +1,6 @@
 # Tutorial
 
-> _**Before you start:** install pyICI — see the [README](README.md#installation) (`pip install ici-analysis`). This guide assumes pyICI is installed and running._
+> _**Before starting:** install pyICI — see the [README](README.md#installation) (`pip install ici-analysis`). This guide assumes pyICI is installed and running._
 
 pyICI opens with five sections, shown as tabs across the top and worked through
 left to right:
@@ -15,7 +15,7 @@ The dQ/dV section only needs the loaded data; Regression and R & k are
 independent of it.
 
 Every section has its controls on the left and its plots on the right, and each
-section picks its own active file, so you can compare datasets side by side.
+section picks its own active file, so datasets can be compared side by side.
 
 
 ---
@@ -46,8 +46,8 @@ Three-column files have their cycles detected automatically from the current
 signal — each charge + discharge pair counts as one cycle, and the brief current
 interruptions are absorbed into the surrounding half-cycle. Files with **more than
 three columns** (or with no recognizable header) open a **column-mapping dialog**
-on load, where you assign which columns are Time, Voltage, Current and (optionally)
-Cycle number; any other columns are ignored.
+on load, where the columns for Time, Voltage, Current and (optionally) Cycle
+number are assigned; any other columns are ignored.
 
 <img width="424" height="399" alt="1" src="https://github.com/user-attachments/assets/b71be6e6-29d7-4372-8d7f-fa62273ce59b" />
 
@@ -56,8 +56,8 @@ Cycle number; any other columns are ignored.
 ## 1. Data loading
 
 Use **Browse…** then **Add file** to load one or more datasets; they appear in the
-**Loaded files** list, where you can set the active file, set a per-file sample
-**mass (mg)**, or remove files (**Clear all** removes them all). Tick **Overlay all
+**Loaded files** list, where the active file can be selected, a per-file sample
+**mass (mg)** set, or files removed (**Clear all** removes them all). Tick **Overlay all
 files** to compare several files on one plot.
 
 The **View** dropdown switches between two plots:
@@ -91,7 +91,7 @@ size / DPI / format for saving the plot.
 ## 2. Pulse verification
 
 This section is for **checking that the ICI pulses are segmented correctly** before
-you fit them. Pick the **File**, the **Phase** (Charge / Discharge), and step through
+they are fitted. Pick the **File**, the **Phase** (Charge / Discharge), and step through
 with the **Cycle** and **Pulse** navigators (arrows, or type a number and press
 **Go**). Charge is drawn in **blue**, discharge in **red**.
 
@@ -159,7 +159,9 @@ below their equilibrium positions, by about *I·R*.
     samples; or type a value. Narrow buckets resolve sharp peaks but show the
     pulse-to-pulse texture and counting noise.
   - **Filter** — None, or the paper's filters ① (3-point), ② (5-point) or
-    ③ (7-point); they keep the area under the curve.
+    ③ (7-point); they keep the area under the curve. The circled numbers
+    follow the numbering of Table 3 in Feng et al. 2020, where the
+    coefficients and purpose of each filter are given.
   - **Filter passes** — apply the filter 1–3 times; ① applied *n* times equals
     the (2*n*+1)-point binomial filter.
   See [How LEAN is adapted to ICI data](#how-lean-is-adapted-to-ici-data)
@@ -219,7 +221,7 @@ bottom plot tracks **R²** across the pulses of the current cycle.
   check (adjusted R²) and an **edge-curvature** check — which rejects windows that
   reach past the straight-line √t region — and it **flags** any pulse it cannot fit
   cleanly (e.g. `low_confidence`, `edge_curvature`). Flagged pulses are listed in
-  the status bar and marked on the pulse so you can review them. The suggested
+  the status bar and marked on the pulse so they can be reviewed. The suggested
   windows show for review; **Save auto windows** persists them per file (like a
   manual Save) and **Restore defaults** discards them. The **⚙ Auto fit options**
   panel exposes the thresholds — *skip first* (IR-drop points to ignore),
@@ -235,7 +237,7 @@ bottom plot tracks **R²** across the pulses of the current cycle.
 - **R** and **k** for the current pulse are shown on the fit plot.
 - **Overall check (R² all cycles)** toggles the bottom plot to show R² of every
   pulse across every cycle — charge in blues, discharge in reds, darkening by cycle.
-  The **R² plot axis limits** (X / R²) let you zoom in on fit quality.
+  The **R² plot axis limits** (X / R²) allow zooming in on fit quality.
 
 <img width="2880" height="1704" alt="7" src="https://github.com/user-attachments/assets/ded3a77a-21c7-4d62-9d87-0a9cf07b75fb" />
 
