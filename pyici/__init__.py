@@ -14,6 +14,11 @@ just re-exports the stable, documented entry points under clean names, so you
 never have to import ``analysis.*`` directly. The GUI is a separate layer and is
 not imported here, so ``import pyici`` works headless (no tkinter needed).
 
+dQ/dV curves (pulse average by default, or LEAN) come from ``compute_dqdv``::
+
+    res = pyici.compute_dqdv(data.df_raw)                  # pulse average
+    res = pyici.compute_dqdv(data.df_raw, method="lean")   # LEAN; res.data, res.settings
+
 Friendly aliases are provided for the three most common operations:
 ``load_data`` (= ``run_data_analysis``), ``segment_pulses``
 (= ``analyze_cycle_pulses``) and ``compute_rk`` (= ``compute_R_k_for_cycles``).
@@ -52,6 +57,9 @@ from analysis.rk_analyzer import (
     export_R_k_results,
 )
 
+# ---- differential capacity (dQ/dV) ---------------------------------------
+from analysis.dqdv_analyzer import compute_dqdv, settings_summary as dqdv_settings_summary
+
 # ---- friendly aliases -----------------------------------------------------
 load_data = run_data_analysis
 segment_pulses = analyze_cycle_pulses
@@ -72,4 +80,6 @@ __all__ = [
     # resistances
     "compute_R_k_for_cycle", "compute_R_k_for_cycles", "compute_rk",
     "export_R_k_results",
+    # differential capacity
+    "compute_dqdv", "dqdv_settings_summary",
 ]

@@ -19,6 +19,8 @@ EXPECTED = [
     "DEFAULT_TIME_START", "DEFAULT_TIME_END", "DEFAULT_INDEX_START", "DEFAULT_INDEX_END",
     # resistances
     "compute_R_k_for_cycle", "compute_R_k_for_cycles", "compute_rk", "export_R_k_results",
+    # differential capacity
+    "compute_dqdv", "dqdv_settings_summary",
 ]
 
 

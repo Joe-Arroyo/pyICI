@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """pyICI — application entry point (customtkinter GUI).
 
-The app shell: a header, a top navigation (the four analysis sections), a content
+The app shell: a header, a top navigation (the five analysis sections), a content
 area split into a left controls column and a right plot area, and a status bar.
 Each section lives in ``gui/sections/`` and is thin presentation that calls the
 pure ``analysis`` layer.
@@ -9,8 +9,9 @@ pure ``analysis`` layer.
 Sections:
   1. Data loading       — load data, see cycles, capacity / specific-capacity plots
   2. Pulse verification — cycle overview + pulse detail + rest-period zoom
-  3. Regression         — charge/discharge ΔV-vs-√t regression + R² across cycles
-  4. R & k analysis     — R and k vs voltage / capacity for charge / discharge
+  3. dQ/dV analysis     — differential capacity by LEAN or pulse average
+  4. Regression         — charge/discharge ΔV-vs-√t regression + R² across cycles
+  5. R & k analysis     — R and k vs voltage / capacity for charge / discharge
 
 Run with:
     python main_gui.py
@@ -28,6 +29,7 @@ import customtkinter as ctk
 from gui import theme
 from gui.sections.data_loading import DataLoadingSection
 from gui.sections.pulse import PulseCheckSection
+from gui.sections.dqdv import DqdvSection
 from gui.sections.regression import RegressionSection
 from gui.sections.rk import RkSection
 
@@ -35,11 +37,12 @@ from gui.sections.rk import RkSection
 SECTIONS = [
     ("data",       "Data loading"),
     ("pulse",      "Pulse verification"),
+    ("dqdv",       "dQ/dV analysis"),
     ("regression", "Regression"),
     ("rk",         "R & k analysis"),
 ]
 
-APP_VERSION = "2.2.0"
+APP_VERSION = "2.3.0"
 
 
 class PyICIApp(ctk.CTk):
@@ -89,7 +92,7 @@ class PyICIApp(ctk.CTk):
         inner.pack(side="left", padx=12, pady=8)
         for i, (key, label) in enumerate(SECTIONS):
             btn = ctk.CTkButton(
-                inner, text=f"{i + 1}   {label}", height=44, width=210,
+                inner, text=f"{i + 1}   {label}", height=44, width=196,
                 corner_radius=22, font=theme.font_sans(15, "bold"),   # #2 bigger + bold
                 fg_color=theme.BG, text_color=theme.MUTED,
                 hover_color=theme.ACCENT_TINT, border_width=0,
@@ -111,6 +114,8 @@ class PyICIApp(ctk.CTk):
             return DataLoadingSection(self.content, self)
         if key == "pulse":
             return PulseCheckSection(self.content, self)
+        if key == "dqdv":
+            return DqdvSection(self.content, self)
         if key == "regression":
             return RegressionSection(self.content, self)
         if key == "rk":

@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-04
+
+### Added
+- **New "dQ/dV analysis" section** (tab 3, between Pulse verification and
+  Regression). Incremental-capacity curves from the constant-current samples of
+  the ICI data, with two methods (pulse average is the default):
+  - **Pulse average** (default) — one-pulse moving window on an even charge grid; needs
+    the rest periods of an ICI protocol. Selecting a method in the list redraws the curve at once.
+  - **LEAN** — Feng et al., eTransportation 3 (2020) 100051, adapted to ICI
+    data (charge-weighted buckets, rests and relaxation-recovery samples
+    removed first, data-driven bucket; the differences are listed in the
+    Tutorial), with bucket width, the paper's filters ①–③ (Table 3) and
+    filter passes (① applied *n* times is the (2n+1)-point binomial filter).
+    **Auto** picks the bucket from the data: the smallest that keeps the curve
+    smooth, raised so each bucket holds at least 20 samples.
+  - Rests, low-current samples (< 99 % of the pulse current) and relaxation-
+    recovery samples are removed; voltage is used as measured (no ohmic-drop
+    correction).
+  - An info line with the settings used and grouped warnings when the data or
+    settings could distort the peaks; the layout matches the other sections
+    (controls on the left, the plot alone on the right).
+  - Multi-file overlay, cycle/phase selection, axis limits, figure export and a
+    CSV export whose header records the settings.
+- `analysis/dqdv_analyzer.py` and `pyici.compute_dqdv` /
+  `pyici.dqdv_settings_summary` for scripted use.
+- Tests for the dQ/dV methods (`tests/test_dqdv.py`).
+
+### Changed
+- Section order: **Regression** is now section 4 and **R & k analysis**
+  section 5.
+
 ## [2.2.0] - 2026-10-28
 
 ### Added

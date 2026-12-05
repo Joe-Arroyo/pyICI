@@ -2,13 +2,17 @@
 
 > _**Before you start:** install pyICI — see the [README](README.md#installation) (`pip install ici-analysis`). This guide assumes pyICI is installed and running._
 
-pyICI opens with four sections, shown as tabs across the top and worked through
+pyICI opens with five sections, shown as tabs across the top and worked through
 left to right:
 
 1. **Data loading** — load files and view the raw data / capacity
 2. **Pulse verification** — check that the current-interruption pulses are detected correctly
-3. **Regression** — fit ΔV vs √t for each pulse and inspect R²
-4. **R & k analysis** — compute and plot the resistances *R* and *k*
+3. **dQ/dV analysis** — incremental-capacity curves (pulse average or LEAN)
+4. **Regression** — fit ΔV vs √t for each pulse and inspect R²
+5. **R & k analysis** — compute and plot the resistances *R* and *k*
+
+The dQ/dV section only needs the loaded data; Regression and R & k are
+independent of it.
 
 Every section has its controls on the left and its plots on the right, and each
 section picks its own active file, so you can compare datasets side by side.
@@ -105,7 +109,7 @@ Three plots update together:
   t = 0. This is the raw segment the ΔV-vs-√t fit is computed on.
 
 V₀ is the voltage immediately before the current interruption and is used to form
-ΔV = E − V₀ in the next section.
+ΔV = E − V₀ in the Regression section.
 
 **Cycle numbering.** How cycles are numbered depends on the file. Files **with a
 cycle-number column** keep the file's own numbers exactly as given — so a file that
@@ -118,7 +122,81 @@ on whether the file carries its own cycle column.
 
 ---
 
-## 3. Regression
+## 3. dQ/dV analysis
+
+This section draws **incremental-capacity (dQ/dV) curves** from the ICI data. It
+needs nothing from the other sections beyond the loaded files. Pick the **File**,
+the **Cycles** (blank = all, `1,3,5` or `1-5`) and the **Phase** (Both / Charge /
+Discharge), choose a **Method** and click **Plot dQ/dV**. Choosing a method in
+the list redraws the curve straight away with that method's current settings
+(Auto by default). Charge is plotted positive (blues), discharge negative
+(reds), shaded by cycle; tick **Overlay all files** to compare files in one
+colour each.
+
+**Which samples are used.** Only the constant-current part of each pulse:
+rest samples (I = 0), samples below 99 % of the pulse current (the
+constant-voltage tail, ramps) and the first samples of each pulse whose voltage
+is still recovering from the previous rest (more than 0.5 mV behind the running
+maximum on charge, minimum on discharge) are removed. Both thresholds are under
+**Advanced**. The voltage is used as measured; **no ohmic-drop (IR) correction**
+is applied, so charge peaks sit slightly above and discharge peaks slightly
+below their equilibrium positions, by about *I·R*.
+
+**Methods.**
+
+- **Pulse average** (default) — the charge axis is resampled evenly and the
+  voltage is averaged over a window of one pulse (or 2–3 pulses), then
+  differentiated over a fixed **Voltage step** (Auto = a fifth of the narrowest
+  peak width, 1–5 mV). Its resolution is one pulse, and it needs the rest
+  periods of an ICI protocol. If a file has no rests (plain constant-current
+  cycling), use LEAN; a warning says so. LEAN is also a useful
+  cross-check: both methods should give the same peaks.
+- **LEAN** (Feng et al., *eTransportation* 3 (2020) 100051) — the
+  voltage axis is cut into buckets of fixed width and the charge passed in each
+  bucket is divided by the bucket width. Options:
+  - **Bucket (mV)** — **Auto** picks, per file, the smallest bucket that keeps
+    the curve smooth and then raises it until each bucket holds at least 20
+    samples; or type a value. Narrow buckets resolve sharp peaks but show the
+    pulse-to-pulse texture and counting noise.
+  - **Filter** — None, or the paper's filters ① (3-point), ② (5-point) or
+    ③ (7-point); they keep the area under the curve.
+  - **Filter passes** — apply the filter 1–3 times; ① applied *n* times equals
+    the (2*n*+1)-point binomial filter.
+  See [How LEAN is adapted to ICI data](#how-lean-is-adapted-to-ici-data)
+  for what differs from the paper.
+
+#### How LEAN is adapted to ICI data
+
+LEAN was written for one continuous constant-current curve sampled at a fixed
+interval: dQ/dV at each voltage level is *I · N · dt / dV*, with *N* the number
+of samples counted in the bucket. ICI data have rests, relaxations and
+uneven sampling, so pyICI keeps the calculation and the filters but changes
+how the data are fed to it and how the bucket is chosen:
+
+| | Feng et al. 2020 | pyICI |
+|---|---|---|
+| What goes in a bucket | number of samples *N* (constant *I* and *dt*) | the charge \|*I*\|·*dt* of each sample; identical to *I·N·dt* when *I* and *dt* are constant, and still correct when the sampling interval changes |
+| Data used | the whole constant-current curve | constant-current samples only: rests (I = 0), samples below 99 % of the pulse current and relaxation-recovery samples are removed first |
+| Recovery samples | — | their charge is moved to the next kept sample, so the area under each curve still equals the charge passed (`compute_dqdv(...).info` reports both) |
+| Bucket width | dV = K·dR (K a whole number, dR the voltage resolution) and larger than the voltage noise | **Auto**: the smallest bucket that keeps the curve smooth, raised to at least 20 samples per bucket, because in ICI data the roughness comes from the voltage pattern inside each pulse, not from instrument noise; the bucket is not rounded to a whole multiple of dR (with dR ≈ 0.02 mV and buckets of several mV, the effect is below 1 %) |
+| Bucket positions | one per sampled voltage level | edges at whole multiples of the bucket width |
+| Filters | Table 3, applied once | filters ①–③ of Table 3, applied 1–3 times; filter ④ (moving average) is not offered because for many curve lengths it cannot be undone, which the paper requires; the curve ends are padded with their end values |
+| Ohmic drop | not corrected | not corrected |
+
+**Info line and warnings.** Below the axis limits, an info line shows the
+settings used for the curve (method, bucket or step, filter, and whether they
+were chosen automatically) followed by any warnings, each starting with **!**,
+for example when the file has no rests (pulse average), the curve shows fine
+texture, buckets hold too few samples, or the bucket plus filter is wider than
+the narrowest peak.
+
+Axis limits, **Export settings** (figure size / DPI / format) and **Export
+dQ/dV CSV** work as in the other sections; the CSV header records the method,
+settings and cleaning used.
+
+---
+
+## 4. Regression
 
 For the selected **File / Phase / Cycle / Pulse**, the top plot shows the per-pulse
 linear fit of **ΔV vs √time** (with a secondary **Time (s)** axis on top), and the
@@ -163,7 +241,7 @@ bottom plot tracks **R²** across the pulses of the current cycle.
 
 ---
 
-## 4. R & k analysis
+## 5. R & k analysis
 
 Using the per-pulse windows carried over from Regression, this section computes the
 internal resistance **R** and the diffusion resistance coefficient **k**:

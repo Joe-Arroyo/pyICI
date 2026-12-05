@@ -17,7 +17,7 @@ Technical details of the ICI technique and associated literature can be found on
 
 ## Features
 
-The GUI is organized into four sections:
+The GUI is organized into five sections:
 
 - **Data loading & visualization**: Import and view cycling data — several files at once, with an optional overlay to compare them.
   - Automatic ICI cycle detection for three-column files; a column-mapping dialog for files with more columns
@@ -28,6 +28,13 @@ The GUI is organized into four sections:
 - **Pulse verification**: Step through a cycle's current-interruption pulses to check they are segmented correctly.
   - Whole-cycle overview with the selected pulse highlighted
   - Per-pulse detail (voltage + current) and a zoom on the rest-period relaxation with *V₀* marked
+
+- **dQ/dV analysis**: Incremental-capacity (dQ/dV) curves from the ICI data, with two methods and the settings behind every curve shown.
+  - **Pulse average** (default): one-pulse window on an even charge grid; needs the rest periods of an ICI protocol
+  - **LEAN** ([Feng et al. 2020](https://doi.org/10.1016/j.etran.2020.100051)), adapted to ICI data (charge-weighted buckets, rests and relaxation removed before counting, data-driven bucket; see the [Tutorial](Tutorial.md#how-lean-is-adapted-to-ici-data)): bucket width, filter (none or the paper's filters ①–③) and filter passes; an **Auto** bucket chosen from the data (the smallest bucket that keeps the curve smooth, with at least 20 samples per bucket)
+  - Computed on the constant-current samples only (rests, low-current and relaxation-recovery samples removed); raw voltage, no ohmic-drop correction
+  - An info line with the settings used and warnings when the data or settings could distort peaks (e.g. no rests for pulse average, too few samples per bucket, bucket wider than the narrowest peak)
+  - Charge and discharge, cycle colouring, multi-file overlay, axis limits, figure export and CSV export with the settings in the header
 
 - **Regression**: Interactively perform linear regression of the voltage vs $\sqrt{time}$ data during each ICI step.
   - User-defined fit window (time or index), applied to a single pulse, a whole cycle, or all cycles, and saved per file
