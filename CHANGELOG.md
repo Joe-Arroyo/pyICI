@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- R & k CSV export: the k columns are now labelled `k (Ohm·s^-0.5)` and
+  `k_err (Ohm·s^-0.5)`. They were labelled `Ohm·s^0.5`, a wrong sign in the
+  exponent; the values were always in Ω·s⁻¹ᐟ². Applies to the GUI export,
+  `export_R_k_results` and the example result files in `data/`.
+
 ## [2.3.2] - 2026-12-10
 
 Maintenance release: no changes to the analysis or the GUI.
