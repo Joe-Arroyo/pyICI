@@ -17,8 +17,8 @@ authors:
   - given-names: Ashok S.
     family-names: Menon
     orcid: "https://orcid.org/0000-0001-8148-8615"
-version: 2.3.0
-date-released: 2026-12-04
+version: 2.3.2
+date-released: 2026-12-10
 license: MIT
 repository-code: "https://github.com/Joe-Arroyo/pyICI"
 url: "https://github.com/Joe-Arroyo/pyICI"

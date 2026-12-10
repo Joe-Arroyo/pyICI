@@ -42,7 +42,7 @@ SECTIONS = [
     ("rk",         "R & k analysis"),
 ]
 
-APP_VERSION = "2.3.0"
+APP_VERSION = "2.3.2"
 
 
 class PyICIApp(ctk.CTk):

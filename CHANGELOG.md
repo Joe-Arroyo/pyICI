@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.2] - 2026-12-10
+
+Maintenance release: no changes to the analysis or the GUI.
+
+### Fixed
+- Package version numbers updated. The v2.3.1 tag still carried version
+  2.3.0 in `pyproject.toml`, so v2.3.1 was archived on Zenodo but not
+  published on PyPI.
+
+### Added
+- Zenodo DOI ([10.5281/zenodo.25063155](https://doi.org/10.5281/zenodo.25063155))
+  in the README and `CITATION.cff`.
+
+## [2.3.1] - 2026-12-10
+
+First release archived on Zenodo (not published on PyPI). No changes to the
+analysis or the GUI.
+
+### Added
+- The test workflow also runs weekly (Monday 06:00 UTC) and can be started by
+  hand from the Actions tab, so breakage from new dependency releases is caught
+  even when the repository has not changed.
+
+### Changed
+- GitHub Actions updated to their Node.js 24 versions (`actions/checkout@v5`,
+  `actions/setup-python@v6`, `actions/upload-artifact@v6`).
+
+### Fixed
+- The Draft PDF workflow now also runs when its own file changes (its trigger
+  path named a file that does not exist).
+
 ## [2.3.0] - 2026-12-04
 
 ### Added
@@ -331,7 +362,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   error propagation. Supports single-cycle (3-column) and multi-cycle
   (4-column) input files.
 
-[Unreleased]: https://github.com/Joe-Arroyo/pyICI/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/Joe-Arroyo/pyICI/compare/v2.3.2...HEAD
+[2.3.2]: https://github.com/Joe-Arroyo/pyICI/compare/v2.3.1...v2.3.2
+[2.3.1]: https://github.com/Joe-Arroyo/pyICI/compare/v2.3.0...v2.3.1
+[2.3.0]: https://github.com/Joe-Arroyo/pyICI/compare/v2.2.0...v2.3.0
+[2.2.0]: https://github.com/Joe-Arroyo/pyICI/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/Joe-Arroyo/pyICI/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/Joe-Arroyo/pyICI/compare/v1.4.0...v2.0.0
 [1.4.0]: https://github.com/Joe-Arroyo/pyICI/compare/v1.3.0...v1.4.0
