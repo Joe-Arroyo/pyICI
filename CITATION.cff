@@ -3,6 +3,7 @@ message: "If you use pyICI, please cite it using the metadata from this file."
 title: pyICI
 abstract: "A Python GUI tool for Intermittent Current Interruption (ICI) analysis of battery cycling data."
 type: software
+doi: 10.5281/zenodo.25063155
 authors:
   - given-names: José J.
     family-names: Arroyo-Gómez
