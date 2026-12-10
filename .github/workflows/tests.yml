@@ -3,6 +3,9 @@ name: tests
 on:
   push:
   pull_request:
+  schedule:
+    - cron: "0 6 * * 1"        # weekly, Monday 06:00 UTC: catches breakage from new dependency releases
+  workflow_dispatch:            # "Run workflow" button in the Actions tab
 
 jobs:
   test:
