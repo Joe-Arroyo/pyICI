@@ -7,7 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.3] - 2026-12-10
+
 ### Fixed
+- Packaging metadata uses the current licence format (`license = "MIT"`,
+  `license-files`), so building the package keeps working after setuptools
+  removes the old table format (announced for February 2027).
 - R & k CSV export: the k columns are now labelled `k (Ohm·s^-0.5)` and
   `k_err (Ohm·s^-0.5)`. They were labelled `Ohm·s^0.5`, a wrong sign in the
   exponent; the values were always in Ω·s⁻¹ᐟ². Applies to the GUI export,
@@ -368,7 +373,8 @@ analysis or the GUI.
   error propagation. Supports single-cycle (3-column) and multi-cycle
   (4-column) input files.
 
-[Unreleased]: https://github.com/Joe-Arroyo/pyICI/compare/v2.3.2...HEAD
+[Unreleased]: https://github.com/Joe-Arroyo/pyICI/compare/v2.3.3...HEAD
+[2.3.3]: https://github.com/Joe-Arroyo/pyICI/compare/v2.3.2...v2.3.3
 [2.3.2]: https://github.com/Joe-Arroyo/pyICI/compare/v2.3.1...v2.3.2
 [2.3.1]: https://github.com/Joe-Arroyo/pyICI/compare/v2.3.0...v2.3.1
 [2.3.0]: https://github.com/Joe-Arroyo/pyICI/compare/v2.2.0...v2.3.0
