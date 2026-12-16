@@ -88,17 +88,7 @@ The development of `pyICI` has also benefited from feedback received through its
 
 # AI usage disclosure
 
-Generative AI tools were used in the development of the software, its documentation and this paper.
-
-**Claude (Anthropic)** was used through the claude.ai interface. The model versions used during the earlier stages were not recorded. The most recent software development work used Claude Opus 5.5, while Claude Sonnet 5 was used to revise parts of this paper.
-
-**ChatGPT (OpenAI, GPT-6)** was used to assist with manuscript development, including drafting, critical review, restructuring and language editing.
-
-- **Software:** Claude was used to convert the original Jupyter notebook into Python modules, generate and refactor code for the analysis routines and graphical interface, and write automated tests and continuous-integration workflows.
-- **Documentation:** Claude was used to draft and edit the README, tutorial and changelog.
-- **Paper:** Claude was used to draft and edit text and to check the manuscript against the code and bibliographic records. ChatGPT was used to assist with manuscript development, critical review, restructuring and language editing.
-
-The authors defined the analysis methodology and made the primary architectural and design decisions. All AI-assisted code and text were reviewed and modified where necessary by the authors. Software correctness was evaluated through automated tests, including known-answer tests using the example datasets, and manual testing of the application. The authors take full responsibility for the software, its scientific implementation and the final manuscript.
+Claude Sonnet 5 and Claude Opus 5.5 were used generate and refactor code for the analysis routines and graphical interface, and write automated tests and continuous-integration workflows. The authors defined the analysis methodology and made the primary architectural and design decisions. All AI-assisted code and text were reviewed and modified where necessary by the authors. The authors take full responsibility for the software, its scientific implementation and the final manuscript.
 
 # Acknowledgements
 
